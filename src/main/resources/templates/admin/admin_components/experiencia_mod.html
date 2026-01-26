@@ -18,7 +18,7 @@
                     <input type="text" 
                         class="form-control"
                         name="puesto"
-                        th:text="${experiencia.puesto}"
+                        th:value="${experiencia.puesto}"
                         required>
                 </div>
                 <div class="col-md-6">
@@ -26,7 +26,7 @@
                     <input type="text"
                         class="form-control"
                         name="institution"
-                        th:text="${experiencia?.empresa}">
+                        th:value="${experiencia?.empresa}">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Descripción</label>
@@ -39,14 +39,14 @@
                     <label class="form-label">Inicio</label>
                     <input type="date"
                         class="form-control"
-                        th:text="${empresa?.start}"
+                        th:value="${e_start}"
                         name="start">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Fin</label>
                     <input type="date"
                         class="form-control"
-                        th:text="${empresa?.end}"
+                        th:value="${e_end}"
                         name="end">
                 </div>
                 <div class="col-12 mt-4">

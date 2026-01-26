@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
@@ -36,8 +37,9 @@ public class ProyectoController {
     @RequestMapping("/mod/{id}")
     public String modProyecto(@PathVariable Long id, Model model) {
         Proyecto p = proyectoService.get(id);
+        DateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         model.addAttribute("proyecto", p);
-        model.addAttribute("date", (p.getDate().getYear() + 1900) + "-" + (p.getDate().getMonth() + 1) + "-" + p.getDate().getDate());
+        model.addAttribute("date", format.format(p.getDate()));
         return "admin/admin_components/proyecto_mod";
     }
 
