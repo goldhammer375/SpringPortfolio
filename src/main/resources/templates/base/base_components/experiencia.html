@@ -6,10 +6,7 @@
             <div th:each="e : ${experiencias}">
                 <li>
                     <p th:text="${e?.puesto}" class="fw-bold"></p>
-                    <p th:text="( + 
-                                        ${#dates.format(e?.start, 'MMM-yyyy')} + | + 
-                                        ${#dates.format(e?.end, 'MMM-yyyy')} + - 
-                                        ${e?.empresa} + )"></p>
+                    <p>(<i th:text="${#dates.format(e?.start, 'MMM-yyyy')}"></i> - <i th:text="${#dates.format(e?.end, 'MMM-yyyy')}"></i> | <i th:text="${e?.empresa}"></i> )</p>
                     <p th:text="${e?.description}"></p>
                 </li>
             </div>

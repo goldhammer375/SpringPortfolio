@@ -3,17 +3,18 @@
     <div class="container">
         <h3 class=" mt-3">Proyectos:</h1>
         <div class="card">
-            <h3 class="card-header">Lenguajes:</h3>
             <div class="card-body">
-                <div th:each="l : ${lenguajes}">
+                <div th:each="p : ${proyectos}">
                     <div>
-                        <img th:src="${l?.iconUrl}" alt="">
-                        <p th:text="${l?.name}"></p>
-                        <p>Proyectos:</p>
+                        <img th:src="${p?.imageUrl}" alt="">
+                        <p th:text="${p?.name}"></p>
+                        <p th:text="${p?.description}"></p>
+                        <p>GitHub URL: <i th:text="${p?.description}"></i></p>
+                        <p>Lenguajes:</p>
                         <ul>
-                            <div th:each="p : ${l?.projects}">
+                            <div th:each="l : ${p?.languages}">
                                 <li>
-                                    <p th:text="${p?.name}"></p>
+                                    <p th:text="${l?.name}"></p>
                                 </li>
                             </div>
                         </ul>
