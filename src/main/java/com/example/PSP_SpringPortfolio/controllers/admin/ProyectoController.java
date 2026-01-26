@@ -7,6 +7,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 @Controller
@@ -41,13 +43,13 @@ public class ProyectoController {
 
     @PutMapping("/mod/{id}")
     public String modProyecto(@PathVariable Long id, @RequestParam String name, @RequestParam String description,
-                              @RequestParam String githubUrl, @RequestParam String imageUrl, @RequestParam Date date) {
+                              @RequestParam String githubUrl, @RequestParam String imageUrl, @RequestParam String date) throws ParseException {
         Proyecto p = Proyecto.builder()
                 .name(name)
                 .description(description)
                 .githubUrl(githubUrl)
                 .imageUrl(imageUrl)
-                .date(date)
+                .date(new SimpleDateFormat("dd/MM/yy").parse(date))
                 .build();
         proyectoService.update(id, p);
         return view;
