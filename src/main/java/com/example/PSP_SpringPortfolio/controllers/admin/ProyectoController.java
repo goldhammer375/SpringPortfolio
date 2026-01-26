@@ -23,13 +23,13 @@ public class ProyectoController {
     }
     @PostMapping("/new")
     public String newProyecto(@RequestParam String name, @RequestParam String description, @RequestParam String githubUrl,
-                              @RequestParam String imageUrl, @RequestParam Date date) {
+                              @RequestParam String imageUrl, @RequestParam String date) throws ParseException {
         Proyecto p = Proyecto.builder()
                 .name(name)
                 .description(description)
                 .githubUrl(githubUrl)
                 .imageUrl(imageUrl)
-                .date(date)
+                .date(new SimpleDateFormat("dd/MM/yy").parse(date))
                 .build();
         proyectoService.add(p);
         return view;
