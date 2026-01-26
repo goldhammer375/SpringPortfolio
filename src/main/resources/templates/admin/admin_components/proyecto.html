@@ -8,8 +8,8 @@
                 <div class="card-body">
                     <h5 class="card-title" th:text="${p?.name}"></h5>
                     <p class="card-text small text-truncate" th:text="${p?.description}"></p>
+                    <span class="card-text small text-truncate" th:text="${#dates.format(p?.date, 'MMM yyyy')}"></span>
                     <div class="d-flex justify-content-between">
-                        <span class="badge bg-secondary" th:text="${#dates.format(p?.date, 'MMM yyyy')}"></span>
                         <a th:href="@{/admin/proyecto/mod/{id}(id=${p?.id})}" class="text-info"><i class="bi bi-gear"></i></a>
                         <a th:href="@{/admin/proyecto/del/{id}(id=${p?.id})}" class="text-danger"><i class="bi bi-trash"></i></a>
                     </div>

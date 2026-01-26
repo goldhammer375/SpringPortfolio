@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
 
 @Controller
 @RequestMapping("/admin/experiencia")
@@ -28,8 +27,8 @@ public class ExperienciaController {
                 .puesto(puesto)
                 .empresa(empresa)
                 .description(description)
-                .start(new SimpleDateFormat("dd-MM-yy").parse(start))
-                .end(new SimpleDateFormat("dd-MM-yy").parse(end))
+                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
+                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
                 .build();
         experienciaService.add(e);
         return "redirect:/admin";
@@ -37,14 +36,25 @@ public class ExperienciaController {
 
     @RequestMapping("/mod/{id}")
     public String modExperiencia(@PathVariable Long id, Model model) {
-        model.addAttribute("experiencia", experienciaService.get(id));
+        Experiencia e = experienciaService.get(id);
+        model.addAttribute("experiencia", e);
+        model.addAttribute("e_start", (e.getStart().getYear() + 1900) + "-" + (e.getStart().getMonth() + 1) + "-" + e.getStart().getDate());
+        model.addAttribute("e_end", (e.getEnd().getYear() + 1900) + "-" + (e.getEnd().getMonth() + 1) + "-" + e.getEnd().getDate());
         return "admin/admin_components/experiencia_mod";
     }
 
     @PutMapping("/mod/{id}")
     public String modExperiencia(@PathVariable Long id, @RequestParam String puesto, @RequestParam String empresa,
-                                 @RequestParam String description, @RequestParam Date start, @RequestParam Date end) {
-        experienciaService.update(id, new Experiencia(id, puesto, empresa, description, start, end));
+                                 @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
+        Experiencia e = Experiencia.builder()
+                        .id(id)
+                        .puesto(puesto)
+                        .empresa(empresa)
+                        .description(description)
+                        .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
+                        .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
+                        .build();
+        experienciaService.update(id, e);
         return "redirect:/admin";
     }
 

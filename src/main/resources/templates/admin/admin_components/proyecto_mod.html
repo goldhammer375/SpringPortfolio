@@ -18,7 +18,7 @@
                     <input type="text" 
                         class="form-control"
                         name="name"
-                        th:text="${proyecto?.name}"
+                        th:value="${proyecto?.name}"
                         required>
                 </div>
                 <div class="col-md-6">
@@ -26,12 +26,13 @@
                     <input type="text"
                         class="form-control"
                         name="githubUrl"
-                        th:text="${proyecto?.githubUrl}"
+                        th:value="${proyecto?.githubUrl}"
                         placeholder="Ruta relativa del recurso">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Descripción</label>
                     <textarea class="form-control"
+                        th:text="${proyecto?.description}"
                         name="description"
                         rows="3"></textarea>
                 </div>
@@ -39,7 +40,7 @@
                     <label class="form-label">Fecha</label>
                     <input type="date"
                         class="form-control"
-                        th:text="${proyecto?.date}"
+                        th:text="${date}"
                         name="date">
                 </div>
                 <div class="col-12 mt-4">

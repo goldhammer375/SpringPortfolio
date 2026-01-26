@@ -30,8 +30,8 @@ public class EstudioController {
                 .title(title)
                 .institution(institution)
                 .description(description)
-                .start(new SimpleDateFormat("dd-MM-yy").parse(start))
-                .end(new SimpleDateFormat("dd-MM-yy").parse(end))
+                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
+                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
                 .build();
         estudioService.add(e);
         return "redirect:/admin";
@@ -42,7 +42,7 @@ public class EstudioController {
         Estudio e = estudioService.get(id);
         model.addAttribute("estudio", e);
         model.addAttribute("e_start", (e.getStart().getYear() + 1900) + "-" + (e.getStart().getMonth() + 1) + "-" + e.getStart().getDate());
-        model.addAttribute("e_end", new SimpleDateFormat("dd-MM-yy").parse(e.getEnd().toString()));
+        model.addAttribute("e_end", (e.getEnd().getYear() + 1900) + "-" + (e.getEnd().getMonth() + 1) + "-" + e.getEnd().getDate());
 
         return "admin/admin_components/estudio_mod";
     }
@@ -55,8 +55,8 @@ public class EstudioController {
                 .title(title)
                 .institution(institution)
                 .description(description)
-                .start(new SimpleDateFormat("dd/MM/yy").parse(start))
-                .end(new SimpleDateFormat("dd/MM/yy").parse(end))
+                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
+                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
                 .build();
         estudioService.update(id, e);
         return "redirect:/admin";

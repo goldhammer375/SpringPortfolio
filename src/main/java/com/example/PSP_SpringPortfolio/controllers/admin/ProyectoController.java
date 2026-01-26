@@ -9,12 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
 
 @Controller
 @RequestMapping("/admin/proyecto")
 public class ProyectoController {
-    private String view = "admin";
     @Autowired private ProyectoService proyectoService;
 
     @RequestMapping("/new")
@@ -29,15 +27,17 @@ public class ProyectoController {
                 .description(description)
                 .githubUrl(githubUrl)
                 .imageUrl(imageUrl)
-                .date(new SimpleDateFormat("dd/MM/yy").parse(date))
+                .date(new SimpleDateFormat("yyyy-MM-dd").parse(date))
                 .build();
         proyectoService.add(p);
-        return view;
+        return "redirect:/admin";
     }
 
     @RequestMapping("/mod/{id}")
     public String modProyecto(@PathVariable Long id, Model model) {
-        model.addAttribute("proyecto", proyectoService.get(id));
+        Proyecto p = proyectoService.get(id);
+        model.addAttribute("proyecto", p);
+        model.addAttribute("date", (p.getDate().getYear() + 1900) + "-" + (p.getDate().getMonth() + 1) + "-" + p.getDate().getDate());
         return "admin/admin_components/proyecto_mod";
     }
 
@@ -49,15 +49,15 @@ public class ProyectoController {
                 .description(description)
                 .githubUrl(githubUrl)
                 .imageUrl(imageUrl)
-                .date(new SimpleDateFormat("dd/MM/yy").parse(date))
+                .date(new SimpleDateFormat("yyyy-MM-dd").parse(date))
                 .build();
         proyectoService.update(id, p);
-        return view;
+        return "redirect:/admin";
     }
 
     @RequestMapping("/del/{id}")
     public String delProyecto(@PathVariable Long id) {
         proyectoService.delete(id);
-        return view;
+        return "redirect:/admin";
     }
 }
