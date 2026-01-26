@@ -7,56 +7,33 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-
 @Controller
 @RequestMapping("/admin/experiencia")
 public class ExperienciaController {
     @Autowired private ExperienciaService experienciaService;
 
     @RequestMapping("/new")
-    public String newExperiencia() {
-        return "admin/admin_components/experiencia_new";
+    public String newExperiencia(Model m) {
+        m.addAttribute("experiencia", new Experiencia());
+        return "admin/admin_components/experiencia_form";
     }
 
     @PostMapping("/new")
-    public String newExperiencia(@RequestParam String puesto, @RequestParam String empresa,
-                                 @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
-        Experiencia e = Experiencia.builder()
-                .puesto(puesto)
-                .empresa(empresa)
-                .description(description)
-                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
-                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
-                .build();
-        experienciaService.add(e);
+    public String newExperiencia(@ModelAttribute("experiencia") Experiencia experiencia) {
+        experienciaService.add(experiencia);
         return "redirect:/admin";
     }
 
     @RequestMapping("/mod/{id}")
     public String modExperiencia(@PathVariable Long id, Model model) {
         Experiencia e = experienciaService.get(id);
-        DateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         model.addAttribute("experiencia", e);
-        model.addAttribute("e_start", format.format(e.getStart()));
-        model.addAttribute("e_end", format.format(e.getEnd()));
-        return "admin/admin_components/experiencia_mod";
+        return "admin/admin_components/experiencia_form";
     }
 
     @PostMapping("/mod/{id}")
-    public String modExperiencia(@PathVariable Long id, @RequestParam String puesto, @RequestParam String empresa,
-                                 @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
-        Experiencia e = Experiencia.builder()
-                        .id(id)
-                        .puesto(puesto)
-                        .empresa(empresa)
-                        .description(description)
-                        .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
-                        .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
-                        .build();
-        experienciaService.update(id, e);
+    public String modExperiencia(@ModelAttribute("experiencia") Experiencia experiencia) {
+        experienciaService.update(experiencia.getId(), experiencia);
         return "redirect:/admin";
     }
 

@@ -28,7 +28,7 @@ public class ProyectoController {
         return "admin/admin_components/proyecto_form";
     }
     @PostMapping("/new")
-    public String newProyecto(@ModelAttribute("proyecto") Proyecto proyecto) throws ParseException {
+    public String newProyecto(@ModelAttribute("proyecto") Proyecto proyecto) {
         proyectoService.add(proyecto);
         return "redirect:/admin";
     }
@@ -36,14 +36,13 @@ public class ProyectoController {
     @RequestMapping("/mod/{id}")
     public String modProyecto(@PathVariable Long id, Model model) {
         Proyecto p = proyectoService.get(id);
-        DateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         model.addAttribute("proyecto", p);
         model.addAttribute("todosLenguajes", lenguajeService.getAll());
         return "admin/admin_components/proyecto_form";
     }
 
     @PostMapping("/mod/{id}")
-    public String modProyecto(@ModelAttribute("proyecto") Proyecto proyecto) throws ParseException {
+    public String modProyecto(@ModelAttribute("proyecto") Proyecto proyecto) {
         proyectoService.update(proyecto.getId(), proyecto);
         return "redirect:/admin";
     }

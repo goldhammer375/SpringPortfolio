@@ -2,6 +2,7 @@ package com.example.PSP_SpringPortfolio.models;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -21,7 +22,9 @@ public class Estudio {
     @Column(columnDefinition = "TEXT")
     private String description;
     @Column(name = "start_date")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date start;
     @Column(name = "end_date")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date end;
 }

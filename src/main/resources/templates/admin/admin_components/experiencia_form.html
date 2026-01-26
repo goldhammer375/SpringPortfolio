@@ -5,52 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <title>Experiencia <i th:text="${experiencia?.id}"></i></title>
+    <title th:text="${experiencia?.id == null} ? 'Nueva experiencia' : 'Modificar experiencia'"></title>
 </head>
 <body>
     <div class="container mb-5 mt-3">
-        <form th:action="@{/admin/experiencia/mod/{id}(id=${experiencia?.id})}" th:method="post" method="post" class="needs-validation">
-            <input type="hidden" name="id" th:value="${experiencia?.id}">
-            <h3>Modificar experiencia</h3>
+        <form th:action="${experiencia?.id == null} ? @{/admin/experiencia/new} : @{/admin/experiencia/mod/{id}(id=${experiencia?.id})}"
+        th:object="${experiencia}" th:method="post" method="post" class="needs-validation">
+            <input type="hidden" name="id" th:value="*{id}">
+            <h3 th:text="${experiencia?.id == null} ? 'Nueva experiencia' : 'Modificar experiencia'"></h3>
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">Puesto</label>
                     <input type="text" 
                         class="form-control"
-                        name="puesto"
-                        th:value="${experiencia?.puesto}"
+                        th:field="*{puesto}"
                         required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Empresa</label>
                     <input type="text"
                         class="form-control"
-                        name="empresa"
-                        th:value="${experiencia?.empresa}">
+                        th:field="*{empresa}">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Descripción</label>
                     <textarea class="form-control"
-                        name="description"
-                        th:text="${experiencia?.description}"
+                        th:field="*{description}"
                         rows="3"></textarea>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Inicio</label>
                     <input type="date"
                         class="form-control"
-                        th:value="${e_start}"
-                        name="start">
+                        th:field="*{start}">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Fin</label>
                     <input type="date"
                         class="form-control"
-                        th:value="${e_end}"
-                        name="end">
+                        th:field="*{end}">
                 </div>
                 <div class="col-12 mt-4">
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="submit" class="btn btn-primary" th:text="${lenguaje?.id == null} ? 'Nuevo' : 'Guardar'"></button>
                 </div>
             </div>
         </form>
