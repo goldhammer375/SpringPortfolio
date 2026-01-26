@@ -5,11 +5,10 @@ import com.example.PSP_SpringPortfolio.services.EstudioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/admin/estudio")
@@ -17,47 +16,27 @@ public class EstudioController {
     @Autowired private EstudioService estudioService;
 
     @RequestMapping("/new")
-    public String newEstudio() {
-        return "admin/admin_components/estudio_new";
+    public String newEstudio(Model m) {
+        m.addAttribute("estudio", new Estudio());
+        return "admin/admin_components/estudio_form";
     }
 
     @PostMapping("/new")
-    public String newEstudio(@RequestParam String title, @RequestParam String institution,
-                           @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
-        Estudio e = Estudio.builder()
-                .title(title)
-                .institution(institution)
-                .description(description)
-                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
-                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
-                .build();
-        estudioService.add(e);
+    public String newEstudio(@ModelAttribute("estudio") Estudio estudio) {
+        estudioService.add(estudio);
         return "redirect:/admin";
     }
 
     @RequestMapping("/mod/{id}")
-    public String modEstudio(@PathVariable Long id, Model model) throws ParseException {
+    public String modEstudio(@PathVariable Long id, Model model) {
         Estudio e = estudioService.get(id);
-        DateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         model.addAttribute("estudio", e);
-        model.addAttribute("e_start", format.format(e.getStart()));
-        model.addAttribute("e_end", format.format(e.getEnd()));
-
-        return "admin/admin_components/estudio_mod";
+        return "admin/admin_components/estudio_form";
     }
 
     @PostMapping("/mod/{id}")
-    public String modEstudio(@PathVariable Long id, @RequestParam String title, @RequestParam String institution,
-                             @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
-        Estudio e = Estudio.builder()
-                .id(id)
-                .title(title)
-                .institution(institution)
-                .description(description)
-                .start(new SimpleDateFormat("yyyy-MM-dd").parse(start))
-                .end(new SimpleDateFormat("yyyy-MM-dd").parse(end))
-                .build();
-        estudioService.update(id, e);
+    public String modEstudio(@ModelAttribute("estudio") Estudio estudio) {
+        estudioService.update(estudio.getId(), estudio);
         return "redirect:/admin";
     }
 

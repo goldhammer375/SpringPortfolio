@@ -5,46 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <title>Experiencia</title>
+    <title th:text="${estudio?.id == null} ? 'Nuevo estudio' : 'Modificar estudio'"></title>
 </head>
 <body>
     <div class="container mb-5 mt-3">
-        <form th:action="@{/admin/experiencia/new}" th:method="put" method="post" class="needs-validation">
-            <h3>Nueva experiencia</h3>
+        <form th:action="${estudio?.id == null} ? @{/admin/estudio/new} : @{/admin/estudio/mod/{id}(id=${estudio?.id})}"
+        th:object="${estudio}" th:method="post" method="post" class="needs-validation">
+            <input type="hidden" name="id" th:value="*{id}">
+            <h3 th:text="${estudio?.id == null} ? 'Nuevo estudio' : 'Modificar estudio'"></h3>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Puesto</label>
+                    <label class="form-label">Título</label>
                     <input type="text" 
                         class="form-control"
-                        name="puesto"
+                        th:field="*{title}"
                         required>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Empresa</label>
+                    <label class="form-label">Institución</label>
                     <input type="text"
                         class="form-control"
-                        name="empresa">
+                        th:field="*{institution}">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Descripción</label>
                     <textarea class="form-control"
-                        name="description"
+                        name="desc"
+                        th:field="*{description}"
                         rows="3"></textarea>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Inicio</label>
                     <input type="date"
                         class="form-control"
-                        name="start">
+                        th:field="*{start}">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Fin</label>
                     <input type="date"
                         class="form-control"
-                        name="end">
+                        th:field="*{end}">
                 </div>
                 <div class="col-12 mt-4">
-                    <button type="submit" class="btn btn-primary">Nuevo</button>
+                    <button type="submit" class="btn btn-primary" th:text="${estudio?.id == null} ? 'Nuevo' : 'Guardar'"></button>
                 </div>
             </div>
         </form>
