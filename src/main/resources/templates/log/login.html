@@ -9,7 +9,7 @@
 </head>
 <body>
     <div class="container mb-5 mt-3">
-    <h1 class="text-center">Inicia sesión</h3>
+    <h1 class="text-center">Inicia sesión</h1>
     <h4 class="text-danger" th:if="${error != null}">Error: <i th:text="${error}"></i></h4>
     <h4 class="text-info"  th:if="${message != null}"><i th:text="${message}"></i></h4>
     <form th:action="@{/log/in}" method="post" class="needs-validation">
@@ -42,6 +42,7 @@
     </form>
     <div class="mt-5">
         <h5>O, si no tienes cuenta, <a th:href="@{/log/reg}" class="link">Regístrate</a></h5>
+    </div>
     </div>
 </body>
 </html>
