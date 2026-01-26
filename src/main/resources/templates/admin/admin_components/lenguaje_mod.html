@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Lenguaje <i th:text="${lenguaje?.id}"></i></title>
+</head>
+<body>
+    <div class="container mb-5 mt-3">
+        <form th:action="@{/admin/lenguaje/mod/{id}(id=${lenguaje?.id})}" th:method="put" method="post" class="needs-validation">
+            <input type="hidden" name="id" th:text="${lenguaje?.id}">
+            <h3>Modificar lenguaje</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" 
+                        class="form-control"
+                        name="name"
+                        th:value="${lenguaje.name}"
+                        required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Icono</label>
+                    <input type="text"
+                        class="form-control"
+                        name="iconUrl"
+                        th:value="${lenguaje.iconUrl}"
+                        placeholder="Ruta relativa del recurso">
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

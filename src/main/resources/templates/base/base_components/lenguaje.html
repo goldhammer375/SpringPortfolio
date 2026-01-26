@@ -1,0 +1,24 @@
+<div th:fragment="lenguaje">
+    <a id="lenguajes" class="mt-3"></a>
+    <div class="container">
+        <h3 class=" mt-3">Lenguajes:</h1>
+        <div class="card">
+            <div class="card-body">
+                <div th:each="l : ${lenguajes}">
+                    <div>
+                        <img th:src="${l?.iconUrl}" alt="${l?.iconUrl}">
+                        <p th:text="${l?.name}"></p>
+                        <p>Proyectos:</p>
+                        <ul>
+                            <div th:each="p : ${l?.projects}">
+                                <li>
+                                    <p th:text="${p?.name}"></p>
+                                </li>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

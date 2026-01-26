@@ -1,0 +1,32 @@
+<div class="container mb-5 mt-3" th:fragment="email">
+    <h3>Envía un Email</h3>
+    <form th:action="@{/email/send}" th:method="post" class="needs-validation">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">E-Mail</label>
+                <input type="email"
+                    class="form-control"
+                    name="to"
+                    required>
+                <div class="valid-feedback"><p>¡Parece correcto!</p></div>
+            </div>
+            <div class="col-md-6">
+                    <label class="form-label">Asunto</label>
+                    <input type="text" 
+                        class="form-control"
+                        name="subject"
+                        required>
+                    <div class="valid-feedback"><p>¡Parece correcto!</p></div>
+                </div>
+            <div class="col-12">
+                <label class="form-label">Cuerpo del correo</label>
+                <textarea class="form-control"
+                    name="body"
+                    rows="3"></textarea>
+            </div>
+        </div>
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,66 @@
+<div>
+    <a id="info"></a>
+    <div class="container mb-5 mt-3">
+        <form th:action="@{/admin/info/mod}" th:method="post" method="post" class="needs-validation">
+            <h3>Configuración del perfil</h3>
+            <input type="hidden" name="id" th:value="${info?.id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" 
+                        class="form-control"
+                        name="name"
+                        th:value="${info?.name}"
+                        placeholder="Nombre y Apellidos"
+                        required>
+                    <div class="valid-feedback"><p>¡Parece correcto!</p></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">E-Mail</label>
+                    <input type="email"
+                        class="form-control"
+                        name="email"
+                        th:value="${info?.email}"
+                        placeholder="E-Mail"
+                        required>
+                    <div class="valid-feedback"><p>¡Parece correcto!</p></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control"
+                        name="description"
+                        rows="3"
+                        th:text="${info?.description}"
+                        placeholder="Tu descripción personal"></textarea>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">LinkedIn URL</label>
+                    <input type="url"
+                        class="form-control"
+                        name="linkedinUrl"
+                        th:value="${info?.linkedinUrl}"
+                        required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">GitHub URL</label>
+                    <input type="url"
+                        class="form-control"
+                        name="githubUrl"
+                        th:value="${info?.githubUrl}"
+                        required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Foto URL</label>
+                    <input type="text"
+                    class="form-control"
+                    name="photoUrl"
+                    th:value="${info?.photoUrl}"
+                    required>
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

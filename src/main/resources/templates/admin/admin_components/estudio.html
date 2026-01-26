@@ -1,0 +1,31 @@
+<div class="container mb-5 mt-3">
+    <a id="estudios"></a>
+    <h3>Estudios</h3>
+    <div class="card table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Institución</th>
+                    <th>Periodo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="e : ${estudios}">
+                    <td th:text="${e?.title}"></td>
+                    <td th:text="${e?.institution}"></td>
+                    <td th:text="   ${#dates.format(e?.start, 'MMM-yyyy')} + ' - ' + 
+                                    ${#dates.format(e?.end, 'MMM-yyyy')}"></td>
+                    <td class="justify-content-around">
+                        <a th:href="@{/admin/estudio/mod/{id}(id=${e.id})}" class="text-info"><i class="bi bi-gear"></i></a>
+                        <a th:href="@{/admin/estudio/del/{id}(id=${e.id})}" class="text-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button class="btn btn-sm btn-success px-4 py-3">
+        <a th:href="@{/admin/estudio/new}" class="text-decoration-none">Nuevo</a>
+    </button>
+</div>

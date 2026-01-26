@@ -1,0 +1,13 @@
+<div th:fragment="info">
+    <a id="info"></a>
+    <div class="container">
+        <h1 class="text-center mt-3">El Portfolio de <span th:text="${info?.name}"></span></h1>
+        <img class="mx-auto rounded d-block mb-3" th:src="${info?.photoUrl}"/>
+        <ul>
+            <li>Email: <span th:text="${info?.email}"></span></li>
+            <li>Linkedin: <span th:text="${info?.linkedinUrl}"></span></li>
+            <li>GitHub: <span th:text="${info?.githubUrl}"></span></li>
+        </ul>
+        <p class="text-body" th:text="${info?.description}"></p>
+    </div>
+</div>

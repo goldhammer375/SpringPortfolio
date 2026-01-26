@@ -1,0 +1,21 @@
+<div class="container mb-5 mt-3">
+    <a id="lenguajes"></a>
+    <h3>Lenguajes</h3>
+    <div class="row g-3">
+        <div class="col-md-4" th:each="l : ${lenguajes}">
+            <div class="card h-100">
+                <img th:src="${l?.iconUrl}" alt="${l?.iconUrl}" class="card-img-top" style="height: 150px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${l?.name}"></h5>
+                    <div class="d-flex justify-content-between">
+                        <a th:href="@{/admin/lenguaje/mod/{id}(id=${l?.id})}" class="text-info"><i class="bi bi-gear"></i></a>
+                        <a th:href="@{/admin/lenguaje/del/{id}(id=${l?.id})}" class="text-danger"><i class="bi bi-trash"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-sm btn-success px-4 py-3" >
+        <a th:href="@{/admin/lenguaje/new}" class="text-decoration-none">Nuevo</a>
+    </button>
+</div>

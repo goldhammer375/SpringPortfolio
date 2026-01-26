@@ -1,0 +1,18 @@
+<div th:fragment="estudio">
+    <a id="estudios" class="mt-3"></a>
+    <div class="container">
+        <h3 class=" mt-3">Estudios:</h1>
+        <ul>
+            <div th:each="e : ${estudios}">
+                <li>
+                    <p th:text="${e?.title}" class="fw-bold"></p>
+                    <p th:text="( + 
+                                        ${#dates.format(e?.start, 'MMM-yyyy')} + | + 
+                                        ${#dates.format(e?.end, 'MMM-yyyy')} + - 
+                                        ${e?.institution} + )"></p>
+                    <p th:text="${e?.description}"></p>
+                </li>
+            </div>
+        </ul>
+    </div>
+</div>
