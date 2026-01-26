@@ -9,7 +9,7 @@
 </head>
 <body>
     <div class="container mb-5 mt-3">
-        <form th:action="@{/admin/experiencia/mod/{id}(id=${experiencia?.id})}" th:method="put" method="post" class="needs-validation">
+        <form th:action="@{/admin/experiencia/mod/{id}(id=${experiencia?.id})}" th:method="post" method="post" class="needs-validation">
             <input type="hidden" name="id" th:value="${experiencia?.id}">
             <h3>Modificar experiencia</h3>
             <div class="row g-3">
@@ -18,21 +18,21 @@
                     <input type="text" 
                         class="form-control"
                         name="puesto"
-                        th:value="${experiencia.puesto}"
+                        th:value="${experiencia?.puesto}"
                         required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Empresa</label>
                     <input type="text"
                         class="form-control"
-                        name="institution"
+                        name="empresa"
                         th:value="${experiencia?.empresa}">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Descripción</label>
                     <textarea class="form-control"
-                        name="desc"
-                        th:text="${empresa?.description}"
+                        name="description"
+                        th:text="${experiencia?.description}"
                         rows="3"></textarea>
                 </div>
                 <div class="col-md-6">

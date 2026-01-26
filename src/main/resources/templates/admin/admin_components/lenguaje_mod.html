@@ -9,8 +9,8 @@
 </head>
 <body>
     <div class="container mb-5 mt-3">
-        <form th:action="@{/admin/lenguaje/mod/{id}(id=${lenguaje?.id})}" th:method="put" method="post" class="needs-validation">
-            <input type="hidden" name="id" th:text="${lenguaje?.id}">
+        <form th:action="@{/admin/lenguaje/mod/{id}(id=${lenguaje?.id})}" th:method="post" method="post" class="needs-validation">
+            <input type="hidden" name="id" th:value="${lenguaje?.id}">
             <h3>Modificar lenguaje</h3>
             <div class="row g-3">
                 <div class="col-md-6">

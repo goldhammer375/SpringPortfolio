@@ -45,7 +45,7 @@ public class ExperienciaController {
         return "admin/admin_components/experiencia_mod";
     }
 
-    @PutMapping("/mod/{id}")
+    @PostMapping("/mod/{id}")
     public String modExperiencia(@PathVariable Long id, @RequestParam String puesto, @RequestParam String empresa,
                                  @RequestParam String description, @RequestParam String start, @RequestParam String end) throws ParseException {
         Experiencia e = Experiencia.builder()
