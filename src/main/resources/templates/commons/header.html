@@ -1,7 +1,7 @@
 <div id="header" class="overflow-visible">
     <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark">
         <div class="container-fluid mx-5 d-flex flex-wrap justify-content-around">
-            <a class="navbar-brand fs-2" href="#">Portfolio</a>
+            <a class="navbar-brand fs-2" th:href="@{/}">Portfolio</a>
             <a class="text-decoration-none" href="#info">
                 <div class="btn-primary fs-5 mx-3">
                     Información
@@ -25,6 +25,16 @@
             <a class="text-decoration-none" href="#proyectos">
                 <div class="btn-primary fs-5 mx-3">
                     Proyectos
+                </div>
+            </a>
+            <a class="text-decoration-none" sec:authorize="!isAuthenticated()" th:href="@{/log/in}">
+                <div class="btn-primary fs-5 mx-3">
+                    Iniciar sesión
+                </div>
+            </a>
+            <a class="text-decoration-none" sec:authorize="isAuthenticated()" th:href="@{/admin}">
+                <div class="btn-primary fs-5 mx-3">
+                    Panel de administración
                 </div>
             </a>
         </div>
