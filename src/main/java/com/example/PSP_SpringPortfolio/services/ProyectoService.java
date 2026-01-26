@@ -38,7 +38,12 @@ public class ProyectoService {
 
         return repo.save(p);
     }
+    @Transactional
     public void delete(Long id) {
+        Proyecto p = repo.findById(id).orElse(null);
+        for (Lenguaje l : p.getLanguages()) {
+            l.getProjects().remove(p);
+        }
         repo.deleteById(id);
     }
 }

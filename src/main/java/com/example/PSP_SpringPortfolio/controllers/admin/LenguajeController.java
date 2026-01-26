@@ -1,6 +1,7 @@
 package com.example.PSP_SpringPortfolio.controllers.admin;
 
 import com.example.PSP_SpringPortfolio.models.Lenguaje;
+import com.example.PSP_SpringPortfolio.models.Proyecto;
 import com.example.PSP_SpringPortfolio.services.LenguajeService;
 import com.example.PSP_SpringPortfolio.services.ProyectoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,40 +19,33 @@ public class LenguajeController {
     @Autowired private ProyectoService proyectoService;
 
     @RequestMapping("/new")
-    public String newLenguaje() {
-        return "admin/admin_components/lenguaje_new";
+    public String newLenguaje(Model m) {
+        m.addAttribute("lenguaje", new Lenguaje());
+        m.addAttribute("todosProyectos", proyectoService.getAll());
+        return "admin/admin_components/lenguaje_form";
     }
 
     @PostMapping("/new")
-    public String newLenguaje(@RequestParam String name, @RequestParam String iconUrl) {
-        Lenguaje l = Lenguaje.builder()
-                .name(name)
-                .iconUrl(iconUrl)
-                .projects(new ArrayList<>())
-                .build();
-        lenguajeService.add(l);
+    public String newLenguaje(@ModelAttribute("lenguaje") Lenguaje lenguaje) {
+        lenguajeService.add(lenguaje);
         return "redirect:/admin";
     }
 
     @RequestMapping("/mod/{id}")
     public String modLenguaje(@PathVariable Long id, Model model) {
         model.addAttribute("lenguaje", lenguajeService.get(id));
-        model.addAttribute("proyectos", lenguajeService.getAll());
-        return "admin/admin_components/lenguaje_mod";
+        model.addAttribute("todosProyectos", proyectoService.getAll());
+        return "admin/admin_components/lenguaje_form";
     }
 
     @PutMapping("/mod/{id}")
-    public String modLenguaje(@PathVariable Long id, @RequestParam String name, @RequestParam String iconUrl) {
-        Lenguaje l = Lenguaje.builder()
-                .name(name)
-                .iconUrl(iconUrl)
-                .build();
-        lenguajeService.update(id, l);
+    public String modLenguaje(@ModelAttribute("lenguaje") Lenguaje lenguaje) {
+        lenguajeService.update(lenguaje.getId(), lenguaje);
         return "redirect:/admin";
     }
 
     @RequestMapping("/del/{id}")
-    public String delLenguaje(@PathVariable Long id, @RequestParam String name, @RequestParam String iconUrl) {
+    public String delLenguaje(@PathVariable Long id) {
         lenguajeService.delete(id);
         return "redirect:/admin";
     }

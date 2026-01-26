@@ -5,32 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <title>Lenguaje <i th:text="${lenguaje?.id}"></i></title>
+    <title th:text="${lenguaje?.id == null} ? 'Nuevo lenguaje' : 'Modificar lenguaje'"></title>
 </head>
 <body>
     <div class="container mb-5 mt-3">
-        <form th:action="@{/admin/lenguaje/mod/{id}(id=${lenguaje?.id})}" th:method="post" method="post" class="needs-validation">
-            <input type="hidden" name="id" th:value="${lenguaje?.id}">
-            <h3>Modificar lenguaje</h3>
+        <form th:action="${lenguaje?.id == null} ? @{/admin/lenguaje/new} : @{/admin/lenguaje/mod/{id}(id=${lenguaje?.id})}"
+            th:object="${lenguaje}" th:method="post" method="post" class="needs-validation">
+            <input type="hidden" name="id" th:value="*{id}">
+            <h3 th:text="${lenguaje?.id == null} ? 'Nuevo lenguaje' : 'Modificar lenguaje'"></h3>
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">Nombre</label>
                     <input type="text" 
                         class="form-control"
-                        name="name"
-                        th:value="${lenguaje.name}"
+                        th:field="*{name}"
                         required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Icono</label>
                     <input type="text"
                         class="form-control"
-                        name="iconUrl"
-                        th:value="${lenguaje.iconUrl}"
+                        th:field="*{iconUrl}"
                         placeholder="Ruta relativa del recurso">
                 </div>
+                <h3>Selecciona los proyectos</h3>
+                <div th:each="p : ${todosProyectos}">
+                    <input type="checkbox" th:field="*{projects}" th:value="${p?.id}" class="form-check-input">
+                    <label th:text="${p?.name}"></label>
+                </div>
                 <div class="col-12 mt-4">
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="submit" class="btn btn-primary" th:text="${lenguaje?.id == null} ? 'Nuevo' : 'Guardar'"></button>
                 </div>
             </div>
         </form>
