@@ -20,6 +20,6 @@ public class Lenguaje {
     private String name;
     @Column(name = "iconurl")
     private String iconUrl;
-    @ManyToMany(mappedBy = "languages")
+    @ManyToMany(mappedBy = "languages", fetch = FetchType.EAGER)
     private List<Proyecto> projects;
 }

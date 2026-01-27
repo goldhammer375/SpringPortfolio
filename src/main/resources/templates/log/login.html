@@ -36,9 +36,14 @@
                     required>
             </div>
         </div>
-        <div class="col-6 mt-4">
+        <div class="mt-4">
             <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
         </div>
+        <a class="text-decoration-none mt-4 btn btn-primary" th:href="@{/}">
+            <div>
+                Ir a portfolio
+            </div>
+        </a>
     </form>
     <div class="mt-5">
         <h5>O, si no tienes cuenta, <a th:href="@{/log/reg}" class="link">Regístrate</a></h5>

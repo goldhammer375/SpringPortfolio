@@ -30,7 +30,7 @@ public class Proyecto {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date date;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "proyecto_lenguaje",
             joinColumns = @JoinColumn(name = "id_proyecto"),

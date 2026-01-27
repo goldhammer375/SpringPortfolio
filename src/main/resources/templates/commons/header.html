@@ -37,6 +37,9 @@
                     Panel de administración
                 </div>
             </a>
+            <form th:action="@{/log/out}" sec:authorize="isAuthenticated()" th:method="post">
+                <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+            </form>
         </div>
     </nav>
 </div>
