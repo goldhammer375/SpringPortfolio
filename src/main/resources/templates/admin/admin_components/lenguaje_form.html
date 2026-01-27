@@ -30,7 +30,10 @@
                 </div>
                 <h3>Selecciona los proyectos</h3>
                 <div th:each="p : ${todosProyectos}">
-                    <input type="checkbox" th:field="*{projects}" th:value="${p?.id}" class="form-check-input">
+                    <input type="checkbox"
+                    th:field="*{projects}"
+                    th:value="${p?.id}"
+                    class="form-check-input">
                     <label th:text="${p?.name}"></label>
                 </div>
                 <div class="col-12 mt-4">
