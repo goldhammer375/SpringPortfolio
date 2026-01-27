@@ -43,6 +43,6 @@ public class LenguajeController {
     @RequestMapping("/del/{id}")
     public String delLenguaje(@PathVariable Long id) {
         lenguajeService.delete(id);
-        return "redirect:/admin";
+        return "redirect:/admin?del_lenguaje=true";
     }
 }

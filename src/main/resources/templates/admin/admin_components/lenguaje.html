@@ -1,6 +1,7 @@
 <div class="container mb-5 mt-3">
     <a id="lenguajes"></a>
     <h3>Lenguajes</h3>
+    <h4 class="text-danger" th:if="${del_lenguaje != null}" th:text="${del_lenguaje}"></h4>
     <div class="row g-3">
         <div class="col-md-4" th:each="l : ${lenguajes}">
             <div class="card h-100">

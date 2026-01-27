@@ -40,6 +40,6 @@ public class ExperienciaController {
     @RequestMapping("/del/{id}")
     public String delExperiencia(@PathVariable Long id) {
         experienciaService.delete(id);
-        return "redirect:/admin";
+        return "redirect:/admin?del_experiencia=true";
     }
 }

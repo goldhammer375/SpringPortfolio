@@ -50,6 +50,6 @@ public class ProyectoController {
     @RequestMapping("/del/{id}")
     public String delProyecto(@PathVariable Long id) {
         proyectoService.delete(id);
-        return "redirect:/admin";
+        return "redirect:/admin?del_proyecto=true";
     }
 }

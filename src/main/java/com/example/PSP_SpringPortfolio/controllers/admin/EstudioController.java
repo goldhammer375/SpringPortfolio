@@ -43,7 +43,7 @@ public class EstudioController {
     @RequestMapping("/del/{id}")
     public String delEstudio(@PathVariable Long id) {
         estudioService.delete(id);
-        return "redirect:/admin";
+        return "redirect:/admin?del_estudio=true";
     }
 
 }

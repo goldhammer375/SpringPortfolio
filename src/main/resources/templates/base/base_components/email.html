@@ -1,5 +1,6 @@
 <div class="container mb-5 mt-3" th:fragment="email">
     <h3>Envía un Email</h3>
+    <h4 class="text-info" th:if="${confirm != null}" th:text="${confirm}"></h4>
     <form th:action="@{/email/send}" th:method="post" class="needs-validation">
         <div class="row g-3">
             <div class="col-md-6">
