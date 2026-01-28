@@ -12,7 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(exclude = "projects")
-@Builder
 public class Lenguaje {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

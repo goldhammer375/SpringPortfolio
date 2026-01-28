@@ -12,7 +12,6 @@ import java.util.Date;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Experiencia {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

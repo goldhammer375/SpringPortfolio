@@ -15,7 +15,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(exclude = "languages")
-@Builder
 public class Proyecto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
