@@ -25,7 +25,7 @@ public class SecurityConfig {
             throws Exception {
         http.authorizeHttpRequests(auth -> auth
                                 // Rutas públicas (accesibles sin login)
-                                .requestMatchers("/", "/log/**", "/error", "/admin/**", "/email/send").permitAll()
+                                .requestMatchers("/", "/log/**", "/error", "/email/send").permitAll()
                                 .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                                 // Rutas del panel admin (requieren autenticación)
                                 .requestMatchers("/admin/**").hasAnyRole("USER", "ADMIN")
